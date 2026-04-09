@@ -1,12 +1,16 @@
 import { AudioUploadForm } from '@/components/upload/AudioUploadForm'
 import { DocumentUploadForm } from '@/components/upload/DocumentUploadForm'
+import { Upload } from 'lucide-react'
 
 export default function UploadPage() {
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Upload</h1>
-        <p className="text-muted-foreground text-sm mt-0.5">
+        <p className="text-xs font-medium text-primary uppercase tracking-widest mb-1">
+          Ingest
+        </p>
+        <h1 className="text-2xl font-heading font-bold tracking-tight">Upload</h1>
+        <p className="text-muted-foreground text-sm mt-1">
           Process audio recordings or extract text from policy documents
         </p>
       </div>

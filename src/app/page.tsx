@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Phone, Clock, AlertCircle, Activity, Radio, Upload } from 'lucide-react'
+import { Phone, Clock, CheckCircle2, Activity, Radio, Upload } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { StatsCard } from '@/components/dashboard/StatsCard'
@@ -39,21 +39,30 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-2">
         <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
-          <p className="text-muted-foreground text-sm mt-0.5">
-            Multilingual voice support copilot overview
+          <p className="text-xs font-medium text-primary uppercase tracking-widest mb-1">
+            Overview
+          </p>
+          <h1 className="text-2xl font-heading font-bold tracking-tight">Dashboard</h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            Multilingual voice support copilot
           </p>
         </div>
-        <div className="flex gap-2">
-          <Link href="/live" className={buttonVariants()}>
-            <Radio className="h-4 w-4 mr-2" />
-            Start Live Call
+        <div className="flex gap-2 shrink-0">
+          <Link
+            href="/live"
+            className={buttonVariants({ size: 'sm' })}
+          >
+            <Radio className="h-3.5 w-3.5 mr-1.5" />
+            Live Call
           </Link>
-          <Link href="/upload" className={buttonVariants({ variant: 'outline' })}>
-            <Upload className="h-4 w-4 mr-2" />
-            Upload Audio
+          <Link
+            href="/upload"
+            className={buttonVariants({ variant: 'outline', size: 'sm' })}
+          >
+            <Upload className="h-3.5 w-3.5 mr-1.5" />
+            Upload
           </Link>
         </div>
       </div>
@@ -65,14 +74,19 @@ export default function DashboardPage() {
           value={loading ? '—' : totalCalls}
           subtitle="last 10 loaded"
           icon={Phone}
+          iconColor="text-primary"
+          iconBg="bg-primary/10"
+          accentColor="bg-primary"
           loading={loading}
         />
         <StatsCard
           title="In Progress"
           value={loading ? '—' : inProgress}
-          subtitle="active calls"
+          subtitle="active right now"
           icon={Activity}
-          iconColor="text-blue-500"
+          iconColor="text-blue-500 dark:text-blue-400"
+          iconBg="bg-blue-500/10"
+          accentColor="bg-blue-500"
           loading={loading}
         />
         <StatsCard
@@ -80,28 +94,38 @@ export default function DashboardPage() {
           value={loading ? '—' : avgLatency != null ? `${avgLatency}ms` : '—'}
           subtitle="Sarvam STT round-trip"
           icon={Clock}
-          iconColor="text-yellow-500"
+          iconColor="text-amber-500 dark:text-amber-400"
+          iconBg="bg-amber-500/10"
+          accentColor="bg-amber-500"
           loading={loading}
         />
         <StatsCard
           title="Completed"
           value={loading ? '—' : completed}
           subtitle="calls finished"
-          icon={AlertCircle}
-          iconColor="text-green-500"
+          icon={CheckCircle2}
+          iconColor="text-emerald-600 dark:text-emerald-400"
+          iconBg="bg-emerald-500/10"
+          accentColor="bg-emerald-500"
           loading={loading}
         />
       </div>
 
       {/* Recent Calls */}
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-base">Recent Calls</CardTitle>
-          <Link href="/calls" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+        <CardHeader className="flex flex-row items-center justify-between pb-3 pt-4">
+          <div>
+            <CardTitle className="text-sm font-heading font-semibold">Recent Calls</CardTitle>
+            <p className="text-xs text-muted-foreground mt-0.5">Latest activity</p>
+          </div>
+          <Link
+            href="/calls"
+            className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+          >
             View all →
           </Link>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-0">
           <RecentCallsTable calls={calls} loading={loading} />
         </CardContent>
       </Card>

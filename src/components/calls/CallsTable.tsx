@@ -79,25 +79,25 @@ export function CallsTable({
       ) : (
         <Table>
           <TableHeader>
-            <TableRow>
-              <TableHead>Phone</TableHead>
-              <TableHead>Language</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Intent</TableHead>
-              <TableHead>Urgency</TableHead>
-              <TableHead>Sentiment</TableHead>
-              <TableHead>Latency</TableHead>
-              <TableHead>Started</TableHead>
+            <TableRow className="border-border/50 hover:bg-transparent">
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Phone</TableHead>
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Language</TableHead>
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</TableHead>
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Intent</TableHead>
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Urgency</TableHead>
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Sentiment</TableHead>
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Latency</TableHead>
+              <TableHead className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Started</TableHead>
               <TableHead className="w-8" />
             </TableRow>
           </TableHeader>
           <TableBody>
             {calls.map((call) => (
-              <TableRow key={call.id} className="hover:bg-muted/50">
+              <TableRow key={call.id} className="border-border/40 hover:bg-muted/40 transition-colors">
                 <TableCell className="font-mono text-sm">
                   {formatPhone(call.customer_phone)}
                 </TableCell>
-                <TableCell>{languageLabel(call.language_detected)}</TableCell>
+                <TableCell className="text-sm">{languageLabel(call.language_detected)}</TableCell>
                 <TableCell>
                   <CallStatusBadge status={call.call_status} />
                 </TableCell>
@@ -110,7 +110,7 @@ export function CallsTable({
                 <TableCell>
                   <SentimentBadge sentiment={call.sentiment} />
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">
+                <TableCell className="text-sm text-muted-foreground font-mono">
                   {formatDurationMs(call.avg_latency_ms)}
                 </TableCell>
                 <TableCell className="text-sm text-muted-foreground">
@@ -119,9 +119,9 @@ export function CallsTable({
                 <TableCell>
                   <Link
                     href={`/calls/${call.id}`}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="flex items-center justify-center h-6 w-6 rounded-md text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
                   >
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </TableCell>
               </TableRow>

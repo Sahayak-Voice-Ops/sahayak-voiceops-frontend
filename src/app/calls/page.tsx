@@ -6,6 +6,7 @@ import { CallsTable } from '@/components/calls/CallsTable'
 import { api } from '@/lib/api'
 import type { CallListItem } from '@/types/api'
 import { toast } from 'sonner'
+import { List } from 'lucide-react'
 
 const PAGE_SIZE = 20
 
@@ -41,19 +42,25 @@ export default function CallsPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">Call History</h1>
-        <p className="text-muted-foreground text-sm mt-0.5">
+        <p className="text-xs font-medium text-primary uppercase tracking-widest mb-1">
+          Logs
+        </p>
+        <h1 className="text-2xl font-heading font-bold tracking-tight">Call History</h1>
+        <p className="text-muted-foreground text-sm mt-1">
           Browse and filter all processed calls
         </p>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">All Calls</CardTitle>
+        <CardHeader className="pb-3 border-b border-border/50">
+          <CardTitle className="text-xs font-heading font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <List className="h-3.5 w-3.5 text-primary" />
+            All Calls
+          </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           <CallsTable
             calls={calls}
             loading={loading}

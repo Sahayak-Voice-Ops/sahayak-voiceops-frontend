@@ -85,7 +85,7 @@ export default function CallDetailPage({
               Call History
             </Link>
           </div>
-          <h1 className="text-xl font-bold font-mono">
+          <h1 className="text-xl font-heading font-bold font-mono tracking-tight">
             {formatPhone(call.customer_phone)}
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
