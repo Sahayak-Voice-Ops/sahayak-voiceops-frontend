@@ -2,7 +2,6 @@ import type {
   CallDetail,
   CallListItem,
   HealthResponse,
-  SarvamVoice,
   SummarizeResponse,
   UploadAudioResponse,
   UploadDocumentResponse,
@@ -62,9 +61,10 @@ export const api = {
     return req('/upload/document', { method: 'POST', body: form })
   },
 
-  ttsUrl(id: string, voice: SarvamVoice = 'meera', customText?: string): string {
-    const qs = new URLSearchParams({ voice })
+  ttsUrl(id: string, customText?: string): string {
+    const qs = new URLSearchParams()
     if (customText) qs.set('custom_text', customText)
-    return `${BASE}/calls/${id}/tts?${qs}`
+    const query = qs.toString() ? `?${qs}` : ''
+    return `${BASE}/calls/${id}/tts${query}`
   },
 }

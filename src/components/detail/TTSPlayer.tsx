@@ -2,32 +2,9 @@
 
 import { useState, useRef } from 'react'
 import { Button } from '@/components/ui/button'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { api } from '@/lib/api'
-import type { SarvamVoice } from '@/types/api'
 import { Play, Square, Volume2 } from 'lucide-react'
 import { toast } from 'sonner'
-
-const VOICES: { value: SarvamVoice; label: string }[] = [
-  { value: 'meera', label: 'Meera (F)' },
-  { value: 'pavithra', label: 'Pavithra (F)' },
-  { value: 'maitreyi', label: 'Maitreyi (F)' },
-  { value: 'diya', label: 'Diya (F)' },
-  { value: 'misha', label: 'Misha (F)' },
-  { value: 'maya', label: 'Maya (F)' },
-  { value: 'arvind', label: 'Arvind (M)' },
-  { value: 'amol', label: 'Amol (M)' },
-  { value: 'amartya', label: 'Amartya (M)' },
-  { value: 'neel', label: 'Neel (M)' },
-  { value: 'vian', label: 'Vian (M)' },
-  { value: 'arjun', label: 'Arjun (M)' },
-]
 
 interface Props {
   callId: string
@@ -35,7 +12,6 @@ interface Props {
 }
 
 export function TTSPlayer({ callId, summaryText }: Props) {
-  const [voice, setVoice] = useState<SarvamVoice>('meera')
   const [playing, setPlaying] = useState(false)
   const [loading, setLoading] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -49,8 +25,8 @@ export function TTSPlayer({ callId, summaryText }: Props) {
 
     setLoading(true)
     try {
-      const url = api.ttsUrl(callId, voice)
-      const res = await fetch(url)
+      const url = api.ttsUrl(callId)
+      const res = await fetch(url, { method: 'POST' })
       if (!res.ok) throw new Error('TTS request failed')
       const blob = await res.blob()
       const objUrl = URL.createObjectURL(blob)
@@ -80,26 +56,8 @@ export function TTSPlayer({ callId, summaryText }: Props) {
     <div className="flex items-center gap-3 p-4 rounded-lg border bg-muted/30">
       <Volume2 className="h-4 w-4 text-muted-foreground flex-shrink-0" />
       <span className="text-sm text-muted-foreground flex-1">
-        {summaryText
-          ? 'Play summary as spoken audio'
-          : 'No summary text available'}
+        {summaryText ? 'Play summary as spoken audio' : 'No summary text available'}
       </span>
-      <Select
-        value={voice}
-        onValueChange={(v) => setVoice(v as SarvamVoice)}
-        disabled={!summaryText}
-      >
-        <SelectTrigger className="w-40">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {VOICES.map((v) => (
-            <SelectItem key={v.value} value={v.value}>
-              {v.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
       <Button
         size="sm"
         onClick={handlePlay}
